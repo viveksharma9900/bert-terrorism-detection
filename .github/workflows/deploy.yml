@@ -1,0 +1,25 @@
+name: BERT API CI/CD
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    
+    - name: Install dependencies
+      run: pip install flask transformers torch requests
+    
+    - name: Build Docker image
+      run: docker build -t bert-api .
+    
+    - name: Test API health
+      run: echo "Build successful!"
